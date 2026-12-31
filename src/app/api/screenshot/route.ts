@@ -1,6 +1,6 @@
 import chromium from "@sparticuz/chromium";
 import { existsSync } from "node:fs";
-import puppeteer from "puppeteer-core";
+import puppeteer, { type Page } from "puppeteer-core";
 import { DEVICES, type Device } from "@/lib/devices";
 import { resolvePublic, startGuardProxy } from "@/lib/guard";
 import { log, safeUrl } from "@/lib/log";
@@ -10,6 +10,43 @@ export const dynamic = "force-dynamic";
 export const maxDuration = 60;
 
 const fail = (status: number, error: string) => Response.json({ error }, { status, headers: { "cache-control": "no-store" } });
+
+const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+
+/** Fonts and images must be ready, or the capture shows fallback text and holes. */
+async function settleAssets(page: Page) {
+  await Promise.all([
+    page.evaluate(() => document.fonts.ready.then(() => undefined)).catch(() => {}),
+    page.evaluate(() =>
+      Promise.all(
+        Array.from(document.images)
+          .filter((img) => !img.complete)
+          .slice(0, 40)
+          .map((img) => Promise.race([img.decode().catch(() => {}), new Promise((r) => setTimeout(r, 3_000))])),
+      ),
+    ).catch(() => {}),
+  ]);
+}
+
+/** Skeletons and late renders resize the page; wait until it stops moving. */
+async function settleLayout(page: Page) {
+  let last = -1;
+  for (let i = 0; i < 6; i++) {
+    const height = await page
+      .evaluate(() => Math.max(document.body?.scrollHeight ?? 0, document.documentElement.scrollHeight))
+      .catch(() => -1);
+    if (height > 0 && height === last) break;
+    last = height;
+    await wait(300);
+  }
+}
+
+/** A nearly empty page usually means hydration that has not finished yet. */
+async function looksEmpty(page: Page) {
+  return page
+    .evaluate(() => (document.body?.innerText ?? "").trim().length < 20 && document.images.length === 0)
+    .catch(() => false);
+}
 
 /** On Windows and macOS use the installed Chrome or Edge; on Linux, the bundled Chromium. */
 async function browserPath() {
@@ -78,9 +115,17 @@ export async function GET(req: Request) {
       isMobile: touch,
       hasTouch: touch,
     });
-    const response = await page.goto(target.href, { waitUntil: "load", timeout: 25_000 });
+    const response = await page.goto(target.href, { waitUntil: "domcontentloaded", timeout: 25_000 });
     if (!response || response.status() >= 400) return fail(502, "failed");
-    await new Promise((r) => setTimeout(r, 1500));
+    // SPAs render after the load event; let the network settle. The cap keeps sites with
+    // polling or analytics from hanging the capture, and the fallbacks below finish the job.
+    await page.waitForNetworkIdle({ idleTime: 500, timeout: 8_000 }).catch(() => {});
+    await settleAssets(page);
+    await settleLayout(page);
+    if (await looksEmpty(page)) {
+      await wait(2_000);
+      await settleAssets(page);
+    }
     const image = await page.screenshot({ type: "jpeg", quality: 75 });
     log("captura", `${device.name}: pronta`);
     return new Response(Buffer.from(image), {
