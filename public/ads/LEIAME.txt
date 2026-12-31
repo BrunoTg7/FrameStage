@@ -1,0 +1,4 @@
+Coloque aqui as fotos e videos dos seus anuncios. Eles aparecem sozinhos na pagina principal.
+Formatos: mp4, webm, jpg, png, webp, gif.
+Para o anuncio abrir um site ao clicar, crie um .txt com o mesmo nome do arquivo
+(ex.: curso.mp4 e curso.txt) contendo apenas o endereco https://...

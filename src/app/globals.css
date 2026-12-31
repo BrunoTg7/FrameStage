@@ -1,0 +1,33 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
+}
+
+html { scroll-behavior: smooth; color-scheme: dark; }
+body {
+  background-color: #070709;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 22px 22px;
+  color: #f4f4f5;
+  overflow-x: clip;
+}
+button { cursor: pointer; }
+
+.brand-text { background: linear-gradient(90deg, #06b6d4, #3b82f6, #a855f7); background-clip: text; color: transparent; }
+.brand-bg { background: linear-gradient(90deg, #06b6d4, #3b82f6, #a855f7); }
+
+.ambilight {
+  position: absolute;
+  inset: 4% 2%;
+  background: linear-gradient(100deg, #06b6d4, #3b82f6, #a855f7);
+  filter: blur(64px);
+  opacity: 0.22;
+  pointer-events: none;
+  transform: translateZ(-60px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
