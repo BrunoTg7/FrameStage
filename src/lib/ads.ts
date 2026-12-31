@@ -1,4 +1,4 @@
-export type Place = "showroom" | "guide";
+export type Place = "showroom" | "guide" | "advertise";
 
 export interface Ad {
   id: string;
@@ -25,7 +25,7 @@ export function parseAd(input: unknown): Ad | null {
   const title = String(a.title ?? "").trim().slice(0, 100);
   const link = String(a.link ?? "").trim();
   const media = String(a.media ?? "").trim();
-  const places = (Array.isArray(a.places) ? a.places : []).filter((p): p is Place => p === "showroom" || p === "guide");
+  const places = (Array.isArray(a.places) ? a.places : []).filter((p): p is Place => p === "showroom" || p === "guide" || p === "advertise");
   const start = String(a.start ?? "");
   const end = String(a.end ?? "");
   if (!title || !isHttps(link) || !(isHttps(media) || /^\/[\w./-]+$/.test(media))) return null;

@@ -103,7 +103,7 @@ export default function Admin() {
           </select>
         </div>
         <div className="flex flex-wrap gap-4 text-sm">
-          {([["showroom", "Entre os aparelhos"], ["guide", "Guia (junto do AdSense)"]] as const).map(([p, label]) => (
+          {([["showroom", "Entre os aparelhos"], ["guide", "Guia (junto do AdSense)"], ["advertise", "Página anunciar"]] as const).map(([p, label]) => (
             <label key={p} className="flex items-center gap-2"><input type="checkbox" checked={draft.places.includes(p)} onChange={() => togglePlace(p)} />{label}</label>
           ))}
           <label className="flex items-center gap-2"><input type="checkbox" checked={draft.active} onChange={(e) => set("active", e.target.checked)} />Ativo</label>

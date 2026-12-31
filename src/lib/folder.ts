@@ -26,7 +26,7 @@ export async function folderAds(): Promise<Ad[]> {
           link: /^https:\/\/\S+$/.test(link) ? link : "",
           media: `/ads/${encodeURIComponent(name)}`,
           type: VIDEO.test(name) ? "video" : "image",
-          places: ["showroom"],
+          places: ["showroom", "guide", "advertise"],
           weight: 1,
           active: true,
           start: "",

@@ -1,6 +1,7 @@
 import { EMAIL, WHATSAPP } from "@/lib/site";
 import ContactForm from "./ContactForm";
 import DocPage from "./DocPage";
+import OwnAd from "./OwnAd";
 
 const doc = {
   pt: { title: "Anuncie no FrameStage", sections: [["Fale com quem cria sites", "Mostre seu produto em foto ou vídeo para pessoas que estão testando sites: desenvolvedores, designers e donos de negócios. Envie sua proposta pelo formulário e combinamos formato, período e valor."] as [string, string]] },
@@ -15,6 +16,7 @@ export default function AdvertisePage({ lang }: { lang: "en" | "pt" }) {
         {EMAIL && <a href={`mailto:${EMAIL}`} className="underline">{EMAIL}</a>}
         {WHATSAPP && <a href={`https://wa.me/${WHATSAPP}`} target="_blank" rel="noopener noreferrer" className="underline">WhatsApp</a>}
       </p>
+      <OwnAd place="advertise" lang={lang} />
     </DocPage>
   );
 }

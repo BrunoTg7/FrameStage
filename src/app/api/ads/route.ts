@@ -10,7 +10,8 @@ const safeDecode = (value: string) => {
 };
 
 export async function GET(req: Request) {
-  const place: Place = new URL(req.url).searchParams.get("place") === "guide" ? "guide" : "showroom";
+  const requested = new URL(req.url).searchParams.get("place");
+  const place: Place = requested === "guide" || requested === "advertise" ? requested : "showroom";
   let ads: ReturnType<typeof liveAds> = [];
   let saved: ReturnType<typeof liveAds> = [];
   try {
