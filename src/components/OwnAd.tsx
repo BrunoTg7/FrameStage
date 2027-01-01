@@ -2,9 +2,10 @@
 import { useEffect, useRef, useState } from "react";
 import { Volume2, VolumeX } from "lucide-react";
 import { rotate, type Ad, type Place } from "@/lib/ads";
+import { AD_NETWORK } from "@/lib/site";
 
 const cache = new Map<Place, Promise<Ad[]>>();
-function load(place: Place) {
+export function loadAds(place: Place) {
   if (!cache.has(place)) {
     cache.set(place, fetch(`/api/ads?place=${place}`).then((r) => r.json()).then((d: { ads: Ad[] }) => rotate(d.ads)).catch(() => []));
   }
@@ -19,8 +20,21 @@ export default function OwnAd({ place, index = 0, lang }: { place: Place; index?
   const pt = lang === "pt";
 
   useEffect(() => {
-    load(place).then((ads) => setAd(ads.length ? ads[index % ads.length] : null));
+    if (AD_NETWORK) return;
+    loadAds(place).then((ads) => setAd(ads.length ? ads[index % ads.length] : null));
   }, [place, index]);
+
+  // Download and play only while the video is on screen: saves bandwidth.
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) void video.play().catch(() => {});
+      else video.pause();
+    }, { threshold: 0.25 });
+    observer.observe(video);
+    return () => observer.disconnect();
+  }, [ad]);
 
   // Browsers only autoplay muted video; the button lets the visitor turn the sound on.
   const toggleSound = () => {
@@ -31,6 +45,7 @@ export default function OwnAd({ place, index = 0, lang }: { place: Place; index?
     setMuted(video.muted);
   };
 
+  if (AD_NETWORK) return null;
   if (ad === undefined) return <div className="my-8 min-h-[100px]" />;
   return (
     <aside aria-label={pt ? "Publicidade" : "Advertisement"} className="mx-auto my-8 w-full max-w-[728px] text-center">
@@ -40,7 +55,7 @@ export default function OwnAd({ place, index = 0, lang }: { place: Place; index?
           <span className="relative block">
             <a href={ad.link || (pt ? "/pt/anuncie" : "/advertise")} target={ad.link ? "_blank" : undefined} rel="sponsored noopener noreferrer" aria-label={ad.title} className="block overflow-hidden rounded-xl border border-white/10">
               {ad.type === "video" ? (
-                <video ref={videoRef} src={ad.media} autoPlay muted loop playsInline className="mx-auto max-h-[320px] w-full object-contain" />
+                <video ref={videoRef} src={ad.media} preload="none" muted loop playsInline className="mx-auto max-h-[320px] w-full object-contain" />
               ) : (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img src={ad.media} alt={ad.title} className="mx-auto max-h-[320px] w-full object-contain" />

@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useRef } from "react";
-import { CARBON_PLACEMENT, CARBON_SERVE } from "@/lib/site";
+import { AD_NETWORK, CARBON_PLACEMENT, CARBON_SERVE } from "@/lib/site";
 
 /**
  * Carbon Ads unit (cdn.carbonads.com script). Carbon is an exclusive network:
@@ -13,7 +13,7 @@ export default function CarbonAd({ lang }: { lang: "en" | "pt" }) {
   const pt = lang === "pt";
 
   useEffect(() => {
-    if (!CARBON_SERVE || !CARBON_PLACEMENT || !box.current) return;
+    if (AD_NETWORK !== "carbon" || !box.current) return;
     const script = document.createElement("script");
     script.async = true;
     script.type = "text/javascript";
@@ -26,7 +26,7 @@ export default function CarbonAd({ lang }: { lang: "en" | "pt" }) {
     box.current.appendChild(script);
   }, []);
 
-  if (!CARBON_SERVE || !CARBON_PLACEMENT) return null;
+  if (AD_NETWORK !== "carbon") return null;
   return (
     <aside aria-label={pt ? "Publicidade" : "Advertisement"} className="mx-auto my-8 w-full max-w-[330px] text-center">
       <p className="mb-1 text-[11px] uppercase tracking-widest text-zinc-500">{pt ? "Publicidade" : "Advertisement"}</p>

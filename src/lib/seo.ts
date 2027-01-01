@@ -7,8 +7,8 @@ export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? (host ? `https://${h
 
 export function pageMetadata(lang: Lang): Metadata {
   const title = lang === "en"
-    ? "Responsive Design Tester: Mobile, Tablet, Desktop | FrameStage"
-    : "Teste de Responsividade Online: Celular, Tablet e PC | FrameStage";
+    ? "Responsive Design Tester: Mobile to Desktop | FrameStage"
+    : "Teste de Responsividade: Celular, Tablet e PC | FrameStage";
   const description = lang === "en"
     ? "Free responsive design test: see your website on iPhone, Android, iPad, Full HD and ultrawide screens. Paste the URL and compare."
     : "Teste de responsividade grátis: veja seu site no iPhone, Android, iPad, Full HD e ultrawide. Cole a URL e compare as telas.";

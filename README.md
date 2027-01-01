@@ -104,3 +104,18 @@ e na aba Logs da Vercel. No navegador, procure por `[FrameStage]` no console.
 ## Pasta de anúncios
 Qualquer foto ou vídeo em `public/ads` aparece na página principal, sem cadastro.
 Para definir o link, crie um `.txt` com o mesmo nome. Para datas, peso ou pausa, cadastre em `/admin`.
+
+## Ferramentas: SEO & OG, Performance e Exportar PNG
+
+- Cada ferramenta (SEO, Performance, Exportar PNG) pede o próprio vídeo. Trocar de site ou fechar a página pede de novo.
+- Os vídeos são sorteados entre os seus anúncios (`public/ads`) e tocam em sequência até completar o tempo mínimo e a quantidade de `NEXT_PUBLIC_REWARD_VIDEOS`.
+- O relatório em PDF reúne SEO e Performance, então pede o vídeo das duas.
+- Anúncios seus aparecem nas telas de SEO e Performance. Não coloque AdSense nelas.
+- É possível pular o desbloqueio com as ferramentas de desenvolvedor do navegador.
+- `PAGESPEED_API_KEY` é recomendada para a auditoria de performance.
+- Não use tag de anúncio do Google em `NEXT_PUBLIC_REWARDED_VIDEO_TAG_URL`: o Google proíbe anúncios em páginas que exibem sites de terceiros em frame.
+- Carbon Ads ou EthicalAds ativos escondem os outros anúncios (regra dessas redes).
+
+## Formulário "Anuncie"
+
+Com `NEXT_PUBLIC_WHATSAPP` (só números, com 55 e DDD), o botão abre o seu WhatsApp com a mensagem pronta. Sem ele, usa `NEXT_PUBLIC_CONTACT_EMAIL`.

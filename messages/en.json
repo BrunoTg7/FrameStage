@@ -1,0 +1,272 @@
+{
+  "tabs": {
+    "label": "Tools",
+    "showroom": "Showroom",
+    "seo": "SEO & OG",
+    "performance": "Performance",
+    "export": "Export PNG",
+    "locked": "locked",
+    "unlocked": "unlocked",
+    "watch": "Watch video to unlock"
+  },
+  "common": {
+    "needUrl": "Test a URL in the top bar first.",
+    "localOnly": "This tool only works with public addresses, not localhost.",
+    "retry": "Try again",
+    "invalid": "Invalid or non-public address.",
+    "limit": "Too many requests. Try again later.",
+    "quota": "The Google PageSpeed quota is exhausted. Try again later.",
+    "failed": "Could not analyze this address. It may be offline or block robots.",
+    "close": "Close"
+  },
+  "seo": {
+    "title": "SEO & Open Graph preview",
+    "google": "Google preview",
+    "whatsapp": "WhatsApp preview",
+    "checklist": "Checklist",
+    "noTitle": "(no title)",
+    "noDescription": "No description. Google will pick a snippet from the page.",
+    "noImage": "No og:image: the link is shared without a picture",
+    "loading": "Reading the page…",
+    "note": "Approximation: Google and WhatsApp may rewrite or cache what they show.",
+    "check": {
+      "title": "Title",
+      "description": "Description",
+      "ogImage": "og:image",
+      "canonical": "Canonical",
+      "viewport": "Viewport",
+      "hreflang": "hreflang",
+      "jsonLd": "JSON-LD",
+      "robots": "Robots",
+      "iframe": "Embedding in iframe"
+    },
+    "missing": "Missing",
+    "chars": "{count} characters",
+    "found": "Found",
+    "blocks": "{count} block(s)",
+    "blocked": "Blocked",
+    "allowed": "Allowed",
+    "noindex": "noindex: hidden from search",
+    "indexable": "Indexable",
+    "about": "Shows how your link looks when someone finds it on Google or receives it on WhatsApp. A link with a clear title, description and picture tends to get more clicks.",
+    "summary": "{ok} of {total} items right",
+    "fixLabel": "What to do:",
+    "help": {
+      "title": {
+        "what": "The name of the page, the blue text on Google.",
+        "fix": "Write 10 to 60 characters saying what you offer."
+      },
+      "description": {
+        "what": "The summary shown under the title.",
+        "fix": "Write 50 to 160 characters explaining why to visit."
+      },
+      "ogImage": {
+        "what": "The picture shown when the link is shared on WhatsApp or social media.",
+        "fix": "Ask for a sharing image (1200×630)."
+      },
+      "canonical": {
+        "what": "Tells Google the official address of the page.",
+        "fix": "Ask your developer to add the canonical tag."
+      },
+      "viewport": {
+        "what": "Makes the site fit a phone screen.",
+        "fix": "Ask your developer to set the viewport with width=device-width."
+      },
+      "hreflang": {
+        "what": "Points to versions of the page in other languages.",
+        "fix": "Only needed if the site has more than one language."
+      },
+      "jsonLd": {
+        "what": "Organized information Google may use to show extras, like address or ratings.",
+        "fix": "Optional. Mostly helps shops and local businesses."
+      },
+      "robots": {
+        "what": "Says whether Google may list the page.",
+        "fix": "Remove noindex if you want people to find it."
+      },
+      "iframe": {
+        "what": "Says whether other sites may show yours inside a frame. Blocking is a protection, not an error.",
+        "fix": "Nothing to change, unless you want to test it live here."
+      }
+    }
+  },
+  "perf": {
+    "title": "Performance audit",
+    "mobile": "Mobile",
+    "desktop": "Desktop",
+    "running": "Google is analyzing the page. This usually takes 5 to 40 seconds.",
+    "performance": "Performance",
+    "accessibility": "Accessibility",
+    "bestPractices": "Best practices",
+    "seo": "SEO",
+    "vitals": "Core Web Vitals and load metrics",
+    "opportunities": "Top improvements",
+    "none": "No relevant bottleneck found.",
+    "good": "Good",
+    "needs-improvement": "Needs work",
+    "poor": "Poor",
+    "field": "real users",
+    "lab": "lab",
+    "source": "Data: Google PageSpeed Insights.",
+    "about": "Measures whether your site is fast and easy to use. A slow site makes visitors leave before seeing what you offer.",
+    "verdictGood": "Good result: the site loads well in this test.",
+    "verdictMid": "Room to improve: some visitors may find the site slow.",
+    "verdictBad": "Attention: the site is slow in this test and may lose visitors.",
+    "scale": "Scores from 0 to 100: green (90+) is good, yellow (50–89) needs work, red (below 50) is urgent.",
+    "help": {
+      "performance": "How fast it loads and responds.",
+      "accessibility": "Whether people with vision or movement difficulties can use it.",
+      "bestPractices": "Safety and technical quality.",
+      "seo": "Whether Google can read the page."
+    },
+    "vital": {
+      "LCP": "Time until the main content shows up.",
+      "CLS": "How much the screen “jumps” while loading. Lower is better.",
+      "INP": "Delay to answer a tap or click.",
+      "TBT": "Time the page stays frozen while loading.",
+      "FCP": "Time until the first thing appears.",
+      "TTFB": "Time the server takes to start answering."
+    },
+    "send": "Show the improvements below to whoever maintains your site."
+  },
+  "export": {
+    "title": "Export mockup",
+    "device": "Device",
+    "background": "Background",
+    "studio": "Studio",
+    "transparent": "Transparent",
+    "angle": "Keep the 3D angle",
+    "download": "Download PNG",
+    "working": "Creating image…",
+    "done": "Image downloaded.",
+    "note": "The browser cannot read what is inside another site's frame, so the screen comes from a screenshot taken by our server.",
+    "failed": "We could not photograph this site from the server.",
+    "choose": "Choose another way:",
+    "frameOnly": "Export the frame without the site",
+    "screen": "Capture my screen",
+    "screenHint": "The browser will ask what to share: choose this tab. Quality follows the size on your screen.",
+    "wrongSurface": "Choose this browser tab in the sharing window.",
+    "notShown": "Show this device in the showroom first.",
+    "cancelled": "Capture cancelled.",
+    "placeholder": "Screen not captured",
+    "about": "Creates a picture of your site inside a phone or monitor, to post, add to a portfolio or present to a client."
+  },
+  "gate": {
+    "title": "Unlock {tool}",
+    "body": "Watch the videos (about {seconds} seconds) to unlock {tool} for {site}. Changing sites or closing the page asks for the video again.",
+    "watch": "Watch video",
+    "countdown": "Unlocking in {seconds}s…",
+    "ready": "All done.",
+    "finish": "Finish and unlock",
+    "cancel": "Cancel",
+    "sponsor": "This tool stays free thanks to our sponsors.",
+    "paused": "Paused while you are away.",
+    "unmute": "Unmute",
+    "mute": "Mute",
+    "visit": "Visit sponsor",
+    "ad": "Advertisement",
+    "drawing": "Picking the videos…",
+    "clip": "Video {n} of {total}"
+  },
+  "blocked": {
+    "notice": "This site does not allow being shown in a frame.",
+    "seo": "SEO preview",
+    "performance": "Performance"
+  },
+  "report": {
+    "heading": "Report for your site maintainer",
+    "about": "A full PDF with SEO and speed (phone and computer) for your site maintainer. It combines both tools, so both videos are required.",
+    "working": "Creating…",
+    "failed": "The report could not be created right now.",
+    "title": "Website report",
+    "intro": "This report shows what can be improved. Items marked FIX or MISSING need attention.",
+    "level": {
+      "ok": "OK",
+      "warn": "FIX",
+      "bad": "MISSING"
+    },
+    "noSpeed": "Speed could not be measured now. Please try again later.",
+    "technical": "Technical name",
+    "footer": "FrameStage | Speed data: Google PageSpeed Insights. Results vary between runs.",
+    "itemsRight": "items right",
+    "summary": "Summary",
+    "summaryText": "Scores from 0 to 100. Green is good, yellow needs work and red is urgent.",
+    "plan": "Action plan",
+    "planText": "In order of priority. Tick each item once it is solved.",
+    "nothing": "No important fix found."
+  },
+  "audit": {
+    "unused-javascript": {
+      "title": "Unused code",
+      "text": "The site downloads code it does not use. Removing it makes loading faster."
+    },
+    "unused-css-rules": {
+      "title": "Unused styles",
+      "text": "There are leftover style rules that weigh down loading."
+    },
+    "render-blocking-insight": {
+      "title": "Files delaying the screen",
+      "text": "Some files must finish loading before the page shows."
+    },
+    "render-blocking-resources": {
+      "title": "Files delaying the screen",
+      "text": "Some files must finish loading before the page shows."
+    },
+    "network-dependency-tree-insight": {
+      "title": "Files loading in a chain",
+      "text": "One file only starts after another. A shorter chain is faster."
+    },
+    "legacy-javascript-insight": {
+      "title": "Code for old browsers",
+      "text": "The site sends adaptations modern browsers do not need."
+    },
+    "cls-culprits-insight": {
+      "title": "The screen jumps while loading",
+      "text": "Elements move while the page opens. Reserve their space in advance."
+    },
+    "layout-shifts": {
+      "title": "The screen jumps while loading",
+      "text": "Elements move while the page opens. Reserve their space in advance."
+    },
+    "image-delivery-insight": {
+      "title": "Heavy images",
+      "text": "Smaller photos in a modern format load faster."
+    },
+    "document-latency-insight": {
+      "title": "Slow first response",
+      "text": "The server is slow to deliver the page or sends it uncompressed."
+    },
+    "lcp-discovery-insight": {
+      "title": "Main image found late",
+      "text": "The browser learns too late that it must download the main image."
+    },
+    "lcp-breakdown-insight": {
+      "title": "Main content delay",
+      "text": "Shows where the time goes until the main content appears."
+    },
+    "cache-insight": {
+      "title": "Files downloaded on every visit",
+      "text": "Keeping files in the browser makes the next visit faster."
+    },
+    "font-display-insight": {
+      "title": "Text waits for the font",
+      "text": "Show text with a common font while the site font loads."
+    },
+    "forced-reflow-insight": {
+      "title": "Page recalculated repeatedly",
+      "text": "The code forces the browser to redo the page layout."
+    },
+    "third-parties-insight": {
+      "title": "Third-party services weigh in",
+      "text": "Ads, maps and other external services slow the site down."
+    },
+    "dom-size-insight": {
+      "title": "Too many elements",
+      "text": "A very large page responds more slowly."
+    },
+    "duplicated-javascript-insight": {
+      "title": "Duplicated code",
+      "text": "The same code is downloaded more than once."
+    }
+  }
+}

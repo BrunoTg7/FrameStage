@@ -31,3 +31,12 @@ button { cursor: pointer; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
 }
+
+/* Hide the toolbars while the screen is being captured for an export. */
+body.fs-capturing header,
+body.fs-capturing [data-chrome] { visibility: hidden; }
+
+/* Room for the fixed bottom navigation, only on the screens that show it. */
+@media (max-width: 1439px) {
+  body:has(nav[aria-label="Stages"]:not([hidden])) .site-footer { padding-bottom: 3.25rem; }
+}

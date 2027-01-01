@@ -1,6 +1,6 @@
 "use client";
 import { useEffect } from "react";
-import { ETHICALADS_PUBLISHER } from "@/lib/site";
+import { AD_NETWORK, ETHICALADS_PUBLISHER } from "@/lib/site";
 
 /**
  * EthicalAds unit (privacy-first, no tracking, no cookie banner).
@@ -9,7 +9,7 @@ import { ETHICALADS_PUBLISHER } from "@/lib/site";
  */
 export default function EthicalAds({ id = "framestage-top", keywords }: { id?: string; keywords?: string }) {
   useEffect(() => {
-    if (!ETHICALADS_PUBLISHER || document.getElementById("ethicalads-js")) return;
+    if (AD_NETWORK !== "ethical" || document.getElementById("ethicalads-js")) return;
     const script = document.createElement("script");
     script.id = "ethicalads-js";
     script.async = true;
@@ -17,7 +17,7 @@ export default function EthicalAds({ id = "framestage-top", keywords }: { id?: s
     document.head.appendChild(script);
   }, []);
 
-  if (!ETHICALADS_PUBLISHER) return null;
+  if (AD_NETWORK !== "ethical") return null;
   return (
     <div className="my-6 flex justify-center">
       <div

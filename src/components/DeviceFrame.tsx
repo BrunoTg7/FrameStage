@@ -4,9 +4,10 @@ import { useResponsiveScale } from "@/hooks/useResponsiveScale";
 import { BEZEL, RADIUS, type Device } from "@/lib/devices";
 import type { Dict } from "@/lib/i18n";
 import { isMixedContent } from "@/lib/url";
-import { motion, useInView } from "framer-motion";
+import { useTranslations } from "next-intl";
+import { motion, useInView, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform } from "framer-motion";
 import { Camera, ExternalLink, Play, RefreshCw, RotateCw } from "lucide-react";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 export interface StageProps {
   url: string | null;
@@ -14,6 +15,8 @@ export interface StageProps {
   t: Dict;
   checking: boolean;
   blocked: string | null;
+  /** Opens a tool tab (asking for the video first if needed). */
+  onAudit: (tool: "seo" | "pagespeed") => void;
 }
 
 interface Props extends StageProps {
@@ -23,7 +26,8 @@ interface Props extends StageProps {
   tilt?: number;
 }
 
-export default function DeviceFrame({ device, url, flat, t, checking, blocked, rotatable, tilt = 0 }: Props) {
+export default function DeviceFrame({ device, url, flat, t, checking, blocked, onAudit, rotatable, tilt = 0 }: Props) {
+  const notice = useTranslations("blocked");
   const [landscape, setLandscape] = useState(false);
   const [reloadKey, setReloadKey] = useState(0);
   const holder = useRef<HTMLDivElement>(null);
@@ -38,7 +42,8 @@ export default function DeviceFrame({ device, url, flat, t, checking, blocked, r
   const isMonitor = device.kind === "monitor" || isCurved;
   const isPhone = device.kind === "phone";
   const standH = isMonitor ? 190 : 0;
-  const { ref, scale } = useResponsiveScale(outerW, outerH + standH);
+  // In 3D the near edge grows with perspective, so leave some room at the sides.
+  const { ref, scale } = useResponsiveScale(flat ? outerW : outerW * 1.1, outerH + standH);
 
   const src = url ?? "/demo.html";
   const mixed = url ? isMixedContent(url) : false;
@@ -51,8 +56,32 @@ export default function DeviceFrame({ device, url, flat, t, checking, blocked, r
   const button =
     "inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-[#0E0E13] px-3 py-1.5 text-xs text-zinc-300 hover:border-white/30 hover:text-white";
 
-  const targetRotateX = flat ? 0 : isCurved ? 2.5 : isMonitor ? 1.5 : 3;
-  const targetRotateY = flat ? 0 : Math.max(-8, Math.min(8, tilt * 0.45));
+  // 3D pose: a base angle that turns with the scroll and follows the mouse.
+  const still = useReducedMotion();
+  const { scrollYProgress } = useScroll({ target: holder, offset: ["start end", "end start"] });
+  const pointerX = useMotionValue(0);
+  const pointerY = useMotionValue(0);
+  const spring = { stiffness: 90, damping: 18 };
+  const power = useSpring(flat ? 0 : 1, spring);
+  useEffect(() => { power.set(flat ? 0 : 1); }, [flat, power]);
+  const baseX = isCurved ? 9 : isMonitor ? 6 : 8;
+  const rotateX = useSpring(
+    useTransform(() => power.get() * (baseX + (still ? 0 : (0.5 - scrollYProgress.get()) * 14 - pointerY.get() * 8))),
+    spring,
+  );
+  const rotateY = useSpring(
+    useTransform(() => power.get() * (tilt + (still ? 0 : (scrollYProgress.get() - 0.5) * (tilt ? -tilt * 0.7 : 12) + pointerX.get() * 14))),
+    spring,
+  );
+  const follow = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (e.pointerType !== "mouse") return;
+    const box = e.currentTarget.getBoundingClientRect();
+    pointerX.set((e.clientX - box.left) / box.width - 0.5);
+    pointerY.set((e.clientY - box.top) / box.height - 0.5);
+  };
+  /** Side thickness of the body, in screen pixels. */
+  const depth = isPhone ? 14 : device.kind === "tablet" ? 16 : 26;
+  const radius = isCurved ? 34 : RADIUS[device.kind];
 
   return (
     <div ref={holder} className="flex w-full min-w-0 flex-col items-center gap-4 overflow-x-clip">
@@ -60,7 +89,7 @@ export default function DeviceFrame({ device, url, flat, t, checking, blocked, r
         <h3 className="text-sm font-semibold">{device.name}</h3>
         <span className="font-mono text-xs text-zinc-400" data-testid={`res-${device.id}`}>
           {width} × {height}
-          {scale > 0 && ` · ${Math.round(scale * 100)}%`}
+          <span className="inline-block min-w-[6ch]">{scale > 0 && ` · ${Math.round(scale * 100)}%`}</span>
         </span>
         {rotatable && (
           <button className={button} onClick={() => setLandscape((v) => !v)}>
@@ -82,25 +111,60 @@ export default function DeviceFrame({ device, url, flat, t, checking, blocked, r
         )}
       </div>
 
-      <div ref={ref} className="flex w-full justify-center overflow-x-clip py-4 [perspective:2400px]">
+      <div
+        ref={ref}
+        onPointerMove={follow}
+        onPointerLeave={() => { pointerX.set(0); pointerY.set(0); }}
+        className="flex w-full justify-center overflow-x-clip py-8 [perspective:1400px]"
+      >
         <motion.div
-          className="relative will-change-transform [transform-style:preserve-3d]"
-          style={{ width: outerW * scale, height: (outerH + standH) * scale }}
+          className="relative [transform-style:preserve-3d]"
+          style={{
+            // Reserve the final space before the scale is measured, so the page does not jump.
+            ...(scale
+              ? { width: outerW * scale, height: (outerH + standH) * scale }
+              : { width: `min(${flat ? 100 : 90.9}%, ${outerW}px, max(420px, 100vh - 190px) * ${outerW / (outerH + standH)})`, aspectRatio: `${outerW} / ${outerH + standH}` }),
+            rotateX,
+            rotateY,
+          }}
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.1 }}
-          animate={{ rotateX: targetRotateX, rotateY: targetRotateY }}
           transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
         >
           <div
             aria-hidden
             className="ambilight pointer-events-none absolute -inset-6 -z-10 rounded-[40px] opacity-60 blur-3xl"
+            style={{ transform: "translateZ(-90px)" }}
           />
+          {!flat && (
+            <div
+              aria-hidden
+              className="pointer-events-none absolute -inset-x-[8%] -bottom-6 h-12 rounded-[50%] bg-black blur-xl"
+              style={{ transform: "translateZ(-40px)", boxShadow: "0 0 60px 10px rgba(59,130,246,0.25)" }}
+            />
+          )}
 
           <div
-            className="absolute left-0 top-0 origin-top-left"
+            className="absolute left-0 top-0 origin-top-left [transform-style:preserve-3d]"
             style={{ width: outerW, height: outerH + standH, transform: `scale(${scale})` }}
           >
+            {!flat &&
+              Array.from({ length: depth / 2 }, (_, i) => (
+                <div
+                  key={i}
+                  aria-hidden
+                  className="pointer-events-none absolute left-0 top-0"
+                  style={{
+                    width: outerW,
+                    height: outerH,
+                    borderRadius: radius,
+                    // Lighter rim on the first and last slices reads as a metal edge.
+                    background: i === 0 || i === depth / 2 - 1 ? "#a1a1aa" : "#3f3f46",
+                    transform: `translateZ(${-(i + 1) * 2}px)`,
+                  }}
+                />
+              ))}
             <div
               className={`relative border border-white/15 shadow-[0_30px_90px_rgba(0,0,0,0.75)] ${
                 device.id === "ipad"
@@ -111,10 +175,11 @@ export default function DeviceFrame({ device, url, flat, t, checking, blocked, r
                 width: outerW,
                 height: outerH,
                 padding: bezel - 1,
-                borderRadius: isCurved ? 34 : RADIUS[device.kind],
+                borderRadius: radius,
               }}
             >
               <div
+                data-screen={device.id}
                 className={`relative bg-white ${isPhone ? "overflow-hidden" : "overflow-auto"}`}
                 style={{
                   width,
@@ -149,13 +214,20 @@ export default function DeviceFrame({ device, url, flat, t, checking, blocked, r
                       className={`block ${isPhone ? "h-full w-full overflow-hidden object-cover object-top" : ""}`}
                     />
                   ) : (
-                    <p
+                    <div
                       role="status"
-                      className="grid h-full place-items-center bg-zinc-100 p-10 text-center text-zinc-700"
-                      style={{ fontSize: Math.max(16, 14 / (scale || 1)) }}
+                      className="pointer-events-auto flex h-full flex-col items-center justify-center gap-[1em] bg-zinc-100 p-[1.5em] text-center text-zinc-700"
+                      style={{ fontSize: Math.max(16, 13 / (scale || 1)) }}
                     >
-                      {shot.error === "limit" ? t.captureLimit : shot.error ? t.captureFail : t.capturing}
-                    </p>
+                      <p>{shot.error === "limit" ? t.captureLimit : shot.error ? t.captureFail : t.capturing}</p>
+                      {auto && shot.error && (
+                        <>
+                          <p className="font-semibold">{notice("notice")}</p>
+                          <button onClick={() => onAudit("seo")} className="rounded-full bg-zinc-900 px-[1.2em] py-[0.4em] text-white">{notice("seo")}</button>
+                          <button onClick={() => onAudit("pagespeed")} className="rounded-full bg-zinc-900 px-[1.2em] py-[0.4em] text-white">{notice("performance")}</button>
+                        </>
+                      )}
+                    </div>
                   ))}
 
                 {!mixed && !shooting && checking && (
@@ -182,6 +254,13 @@ export default function DeviceFrame({ device, url, flat, t, checking, blocked, r
                       className="pointer-events-none absolute inset-y-0 right-0 w-[7%] bg-gradient-to-l from-black/25 via-white/10 to-transparent"
                     />
                   </>
+                )}
+
+                {!flat && (
+                  <span
+                    aria-hidden
+                    className="pointer-events-none absolute inset-0 bg-[linear-gradient(115deg,rgba(255,255,255,0.16)_0%,rgba(255,255,255,0.04)_28%,transparent_42%)]"
+                  />
                 )}
 
                 {!flat && !landscape && device.cutout === "island" && (
@@ -220,6 +299,16 @@ export default function DeviceFrame({ device, url, flat, t, checking, blocked, r
           </div>
         </motion.div>
       </div>
+
+      {auto && (
+        <div role="note" className="flex max-w-md flex-col items-center gap-2 rounded-xl border border-amber-400/25 bg-amber-400/5 px-4 py-3 text-center">
+          <p className="text-xs text-amber-200">{notice("notice")}</p>
+          <div className="flex flex-wrap justify-center gap-2">
+            <button className={button} onClick={() => onAudit("seo")}>{notice("seo")}</button>
+            <button className={button} onClick={() => onAudit("pagespeed")}>{notice("performance")}</button>
+          </div>
+        </div>
+      )}
 
       {url && !auto && (
         <p className="max-w-md text-center text-xs text-zinc-500">

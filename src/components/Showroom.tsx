@@ -1,5 +1,16 @@
 "use client";
+import { CheckCircle2, Lock } from "lucide-react";
+import { NextIntlClientProvider, useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
+import en from "../../messages/en.json";
+import pt from "../../messages/pt.json";
+import { useToolUnlock } from "@/hooks/useToolUnlock";
+import ExportMockupButton from "./ExportMockupButton";
+import PerformanceAuditPanel from "./PerformanceAuditPanel";
+import ReportButtons from "./ReportButtons";
+import RewardedVideoGate from "./RewardedVideoGate";
+import type { Tool } from "@/types/audit";
+import SeoPreviewPanel from "./SeoPreviewPanel";
 import { dictionaries, type Lang } from "@/lib/i18n";
 import { normalizeUrl } from "@/lib/url";
 import CurvedMonitorStage from "./CurvedMonitorStage";
@@ -25,10 +36,25 @@ function readHistory(): string[] {
   }
 }
 
+type Tab = "showroom" | "seo" | "pagespeed";
+
 export default function Showroom({ lang }: { lang: Lang }) {
+  return (
+    <NextIntlClientProvider locale={lang} messages={lang === "pt" ? pt : en} timeZone="America/Sao_Paulo">
+      <Studio lang={lang} />
+    </NextIntlClientProvider>
+  );
+}
+
+function Studio({ lang }: { lang: Lang }) {
+  const tools = useTranslations("tabs");
+  const common = useTranslations("common");
+  const [tab, setTab] = useState<Tab>("showroom");
+  const [pending, setPending] = useState<{ tool: Tool; action: () => void } | null>(null);
   const t = dictionaries[lang];
   const [input, setInput] = useState("");
   const [url, setUrl] = useState<string | null>(null);
+  const { site, isUnlocked, unlock } = useToolUnlock(url);
   const [error, setError] = useState("");
   const [flat, setFlat] = useState(false);
   const [recent, setRecent] = useState<string[]>([]);
@@ -58,6 +84,7 @@ export default function Showroom({ lang }: { lang: Lang }) {
     setError("");
     setInput(next);
     setUrl(next);
+    setTab("showroom"); // a new site asks for its own unlock
     const page = new URL(window.location.href);
     page.searchParams.set("url", next);
     window.history.replaceState(null, "", page);
@@ -85,19 +112,100 @@ export default function Showroom({ lang }: { lang: Lang }) {
   const isLocal = url ? /^https?:\/\/(localhost|127\.0\.0\.1|\[::1\])/.test(url) : false;
   const checking = Boolean(url) && !isLocal && check.url !== url;
   const blocked = check.url === url ? check.blocked : null;
-  const props = { url, flat, t, checking, blocked };
+  const gate = (tool: Tool, action: () => void) => (isUnlocked(tool) ? action() : setPending({ tool, action }));
+  const openTab = (next: Tab) => {
+    const show = () => {
+      setTab(next);
+      window.scrollTo({ top: 0 });
+    };
+    // With no public site there is nothing to unlock: the panel explains what is missing.
+    if (next === "showroom" || !url || isLocal) show();
+    else gate(next, show);
+  };
+  const needUrl = () => {
+    setError(common("needUrl"));
+    setTab("showroom");
+    window.scrollTo({ top: 0 });
+    document.querySelector<HTMLInputElement>('header input[aria-label="URL"]')?.focus();
+  };
+  const prepareScreenCapture = () => {
+    const was = flat;
+    setFlat(true);
+    setTab("showroom");
+    document.body.classList.add("fs-capturing");
+    return () => {
+      setFlat(was);
+      document.body.classList.remove("fs-capturing");
+    };
+  };
+  const names = { showroom: tools("showroom"), seo: tools("seo"), pagespeed: tools("performance") };
+  const tabItems: [Tab, string][] = [["showroom", tools("showroom")], ["seo", tools("seo")], ["pagespeed", tools("performance")]];
+  const props = { url, flat, t, checking, blocked, onAudit: openTab };
 
   return (
     <>
       <Topbar t={t} lang={lang} value={input} onChange={setInput} onSubmit={() => test(input)} onPaste={paste} flat={flat} onToggleFlat={() => setFlat((v) => !v)} testedUrl={url} onTest={test} />
 
-      <nav aria-label="Stages" className="fixed inset-x-0 bottom-0 z-40 flex gap-2 overflow-x-auto border-t border-white/10 bg-[#070709]/90 p-2 min-[1440px]:inset-x-auto min-[1440px]:bottom-auto min-[1440px]:left-4 min-[1440px]:top-1/2 min-[1440px]:-translate-y-1/2 min-[1440px]:flex-col min-[1440px]:border-0 min-[1440px]:bg-transparent min-[1440px]:p-0">
+      <nav aria-label="Stages" hidden={tab !== "showroom"} data-chrome className="[&[hidden]]:hidden fixed inset-x-0 bottom-0 z-40 flex justify-between gap-1 border-t border-white/10 bg-[#070709]/90 p-1.5 min-[1440px]:flex min-[1440px]:gap-2 min-[1440px]:inset-x-auto min-[1440px]:bottom-auto min-[1440px]:left-4 min-[1440px]:top-1/2 min-[1440px]:-translate-y-1/2 min-[1440px]:flex-col min-[1440px]:border-0 min-[1440px]:bg-transparent min-[1440px]:p-0">
         {(Object.keys(t.anchors) as (keyof typeof t.anchors)[]).map((id) => (
-          <a key={id} href={`#${id}`} className="shrink-0 rounded-full border border-white/10 bg-[#0E0E13]/90 px-3 py-1.5 text-xs text-zinc-400 hover:border-cyan-400/50 hover:text-white">{t.anchors[id]}</a>
+          <a key={id} href={`#${id}`} className="whitespace-nowrap rounded-full border border-white/10 bg-[#0E0E13]/90 px-2 py-1.5 text-center text-[11px] min-[1440px]:px-3 min-[1440px]:text-xs text-zinc-400 hover:border-cyan-400/50 hover:text-white">{t.anchors[id]}</a>
         ))}
       </nav>
 
-      <main className="mx-auto w-full max-w-[1280px] px-4 pt-[108px] sm:pt-16">
+      <div data-chrome className="sticky top-[108px] z-30 mt-[108px] border-b border-white/10 bg-[#070709]/90 backdrop-blur sm:top-16 sm:mt-16">
+        <div className="mx-auto flex max-w-[1280px] items-center justify-between gap-1 px-2 py-2 sm:px-3">
+          <div role="tablist" aria-label={tools("label")} className="flex min-w-0 flex-1 justify-between gap-0.5 sm:flex-none sm:justify-start sm:gap-1">
+            {tabItems.map(([id, label]) => (
+              <button key={id} role="tab" id={`tab-${id}`} aria-selected={tab === id} onClick={() => openTab(id)} className="flex items-center gap-1 whitespace-nowrap rounded-full px-2 py-1.5 text-[11px] font-semibold sm:gap-1.5 sm:px-3 sm:text-xs text-zinc-400 hover:text-white aria-selected:bg-white/10 aria-selected:text-white">
+                {label}
+                {id !== "showroom" && (isUnlocked(id) ? <CheckCircle2 size={12} className="shrink-0 text-emerald-400" aria-label={tools("unlocked")} /> : <Lock size={12} className="shrink-0 text-zinc-500" aria-label={tools("locked")} />)}
+              </button>
+            ))}
+          </div>
+          <ExportMockupButton url={url} unlocked={isUnlocked("export")} gate={(action) => gate("export", action)} onNeedUrl={needUrl} prepareScreenCapture={prepareScreenCapture} />
+        </div>
+      </div>
+
+      {tab !== "showroom" && (
+        <main role="tabpanel" aria-labelledby={`tab-${tab}`} className="mx-auto min-h-[50vh] w-full max-w-[1100px] px-4 py-6">
+          <h1 className="text-center text-2xl font-bold tracking-tight">{names[tab]}</h1>
+          {!url || isLocal ? (
+            <p className="mt-8 rounded-xl border border-white/10 bg-[#0E0E13] p-8 text-center text-sm text-zinc-400">{common(url ? "localOnly" : "needUrl")}</p>
+          ) : (
+            <>
+              <p className="mb-6 mt-1 truncate text-center font-mono text-xs text-zinc-500">{url}</p>
+              {isUnlocked(tab) ? (
+                <>
+                  {tab === "seo" ? <SeoPreviewPanel url={url} /> : <PerformanceAuditPanel url={url} />}
+                  <OwnAd place="showroom" index={0} lang={lang} />
+                  <ReportButtons key={url} url={url} require={(action) => gate(tab === "seo" ? "pagespeed" : "seo", action)} />
+                </>
+              ) : (
+                <div className="text-center">
+                  <button onClick={() => setPending({ tool: tab, action: () => {} })} className="brand-bg rounded-full px-5 py-2 text-sm font-semibold text-black">{tools("watch")}</button>
+                </div>
+              )}
+            </>
+          )}
+        </main>
+      )}
+
+      {pending && (
+        <RewardedVideoGate
+          key={pending.tool}
+          tool={pending.tool === "export" ? tools("export") : names[pending.tool]}
+          site={site}
+          onClose={() => setPending(null)}
+          onUnlock={() => {
+            unlock(pending.tool);
+            setPending(null);
+            pending.action();
+          }}
+        />
+      )}
+
+      {/* Kept mounted while hidden, so the screens do not reload. */}
+      <main hidden={tab !== "showroom"} className="mx-auto w-full max-w-[1280px] px-4">
         {/* Network ads above the fold; invisible until their env vars are set. Only one network at a time. */}
         <EthicalAds id="framestage-home" />
         <CarbonAd lang={lang} />

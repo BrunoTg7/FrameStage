@@ -10,6 +10,7 @@ export function useResponsiveScale(width: number, height: number, maxScale = 1) 
     const el = ref.current;
     if (!el) return;
     const update = () => {
+      if (!el.clientWidth) return; // hidden tab: keep the last scale
       const maxHeight = Math.max(420, window.innerHeight - 190);
       setScale(Math.min(maxScale, el.clientWidth / width, maxHeight / height));
     };

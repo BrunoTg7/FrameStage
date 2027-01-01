@@ -114,6 +114,8 @@ export async function GET(req: Request) {
       height: landscape ? device.width : device.height,
       isMobile: touch,
       hasTouch: touch,
+      // Sharper image for exports of small screens; big ones would exceed the response limit.
+      deviceScaleFactor: params.get("scale") === "2" && device.width < 1100 ? 2 : 1,
     });
     const response = await page.goto(target.href, { waitUntil: "domcontentloaded", timeout: 25_000 });
     if (!response || response.status() >= 400) return fail(502, "failed");

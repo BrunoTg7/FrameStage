@@ -1,0 +1,272 @@
+{
+  "tabs": {
+    "label": "Ferramentas",
+    "showroom": "Showroom",
+    "seo": "SEO & OG",
+    "performance": "Performance",
+    "export": "Exportar PNG",
+    "locked": "bloqueado",
+    "unlocked": "liberado",
+    "watch": "Assistir vídeo e liberar"
+  },
+  "common": {
+    "needUrl": "Primeiro teste uma URL na barra do topo.",
+    "localOnly": "Esta ferramenta só funciona com endereços públicos, não com localhost.",
+    "retry": "Tentar novamente",
+    "invalid": "Endereço inválido ou não público.",
+    "limit": "Muitos pedidos. Tente mais tarde.",
+    "quota": "A cota do Google PageSpeed acabou. Tente mais tarde.",
+    "failed": "Não foi possível analisar este endereço. Ele pode estar fora do ar ou bloquear robôs.",
+    "close": "Fechar"
+  },
+  "seo": {
+    "title": "Prévia de SEO e Open Graph",
+    "google": "Prévia no Google",
+    "whatsapp": "Prévia no WhatsApp",
+    "checklist": "Checklist",
+    "noTitle": "(sem título)",
+    "noDescription": "Sem descrição. O Google vai escolher um trecho da página.",
+    "noImage": "Sem og:image: o link é compartilhado sem imagem",
+    "loading": "Lendo a página…",
+    "note": "É uma aproximação: Google e WhatsApp podem reescrever ou guardar em cache o que mostram.",
+    "check": {
+      "title": "Título",
+      "description": "Descrição",
+      "ogImage": "og:image",
+      "canonical": "Canonical",
+      "viewport": "Viewport",
+      "hreflang": "hreflang",
+      "jsonLd": "JSON-LD",
+      "robots": "Robots",
+      "iframe": "Exibição em iframe"
+    },
+    "missing": "Ausente",
+    "chars": "{count} caracteres",
+    "found": "Encontrado",
+    "blocks": "{count} bloco(s)",
+    "blocked": "Bloqueada",
+    "allowed": "Permitida",
+    "noindex": "noindex: fora das buscas",
+    "indexable": "Indexável",
+    "about": "Mostra como o seu link aparece quando alguém o encontra no Google ou o recebe no WhatsApp. Um link com título claro, descrição e imagem costuma atrair mais cliques.",
+    "summary": "{ok} de {total} itens certos",
+    "fixLabel": "O que fazer:",
+    "help": {
+      "title": {
+        "what": "É o nome da página, o texto azul no Google.",
+        "fix": "Escreva um título de 10 a 60 caracteres dizendo o que você oferece."
+      },
+      "description": {
+        "what": "É o resumo que aparece embaixo do título.",
+        "fix": "Escreva de 50 a 160 caracteres explicando por que vale a pena entrar."
+      },
+      "ogImage": {
+        "what": "É a foto que aparece quando o link é enviado no WhatsApp ou nas redes.",
+        "fix": "Peça para adicionar uma imagem de compartilhamento (1200×630)."
+      },
+      "canonical": {
+        "what": "Diz ao Google qual é o endereço oficial da página.",
+        "fix": "Peça ao programador para incluir a tag canonical."
+      },
+      "viewport": {
+        "what": "Faz o site se ajustar à tela do celular.",
+        "fix": "Peça ao programador para configurar o viewport com width=device-width."
+      },
+      "hreflang": {
+        "what": "Indica versões da página em outros idiomas.",
+        "fix": "Só precisa se o site tiver mais de um idioma."
+      },
+      "jsonLd": {
+        "what": "Informações organizadas que o Google pode usar para mostrar detalhes extras, como endereço ou avaliações.",
+        "fix": "Opcional. Ajuda principalmente lojas e negócios locais."
+      },
+      "robots": {
+        "what": "Diz se o Google pode mostrar a página nas buscas.",
+        "fix": "Remova o noindex se quiser que as pessoas encontrem a página."
+      },
+      "iframe": {
+        "what": "Diz se outros sites podem exibir o seu dentro de um quadro. Bloquear é uma proteção, não um erro.",
+        "fix": "Não precisa mudar, a não ser que você queira testar o site ao vivo aqui."
+      }
+    }
+  },
+  "perf": {
+    "title": "Auditoria de performance",
+    "mobile": "Celular",
+    "desktop": "Computador",
+    "running": "O Google está analisando a página. Costuma levar de 5 a 40 segundos.",
+    "performance": "Performance",
+    "accessibility": "Acessibilidade",
+    "bestPractices": "Boas práticas",
+    "seo": "SEO",
+    "vitals": "Core Web Vitals e métricas de carregamento",
+    "opportunities": "Principais melhorias",
+    "none": "Nenhum gargalo relevante encontrado.",
+    "good": "Bom",
+    "needs-improvement": "Melhorar",
+    "poor": "Ruim",
+    "field": "usuários reais",
+    "lab": "laboratório",
+    "source": "Dados: Google PageSpeed Insights.",
+    "about": "Mede se o seu site é rápido e fácil de usar. Site lento faz o visitante desistir antes de ver o que você oferece.",
+    "verdictGood": "Resultado bom: o site carrega bem neste teste.",
+    "verdictMid": "Dá para melhorar: parte dos visitantes pode sentir o site lento.",
+    "verdictBad": "Atenção: o site está lento neste teste e pode perder visitantes.",
+    "scale": "Notas de 0 a 100: verde (90 ou mais) é bom, amarelo (50 a 89) pede ajuste, vermelho (abaixo de 50) é urgente.",
+    "help": {
+      "performance": "Velocidade para carregar e responder.",
+      "accessibility": "Se pessoas com dificuldade de visão ou movimento conseguem usar.",
+      "bestPractices": "Segurança e qualidade técnica.",
+      "seo": "Se o Google consegue ler a página."
+    },
+    "vital": {
+      "LCP": "Tempo até o conteúdo principal aparecer.",
+      "CLS": "Quanto a tela “pula” enquanto carrega. Quanto menor, melhor.",
+      "INP": "Demora para responder a um toque ou clique.",
+      "TBT": "Tempo em que a página fica travada enquanto carrega.",
+      "FCP": "Tempo até aparecer a primeira coisa na tela.",
+      "TTFB": "Tempo que o servidor leva para começar a responder."
+    },
+    "send": "Mostre as melhorias abaixo para quem cuida do seu site."
+  },
+  "export": {
+    "title": "Exportar mockup",
+    "device": "Aparelho",
+    "background": "Fundo",
+    "studio": "Estúdio",
+    "transparent": "Transparente",
+    "angle": "Manter o ângulo 3D",
+    "download": "Baixar PNG",
+    "working": "Criando a imagem…",
+    "done": "Imagem baixada.",
+    "note": "O navegador não consegue ler o que está dentro do frame de outro site, então a tela vem de uma captura feita pelo nosso servidor.",
+    "failed": "Não conseguimos fotografar este site pelo servidor.",
+    "choose": "Escolha outro jeito:",
+    "frameOnly": "Exportar a moldura sem o site",
+    "screen": "Capturar minha tela",
+    "screenHint": "O navegador vai perguntar o que compartilhar: escolha esta aba. A qualidade segue o tamanho na sua tela.",
+    "wrongSurface": "Escolha esta aba do navegador na janela de compartilhamento.",
+    "notShown": "Primeiro deixe este aparelho visível no showroom.",
+    "cancelled": "Captura cancelada.",
+    "placeholder": "Tela não capturada",
+    "about": "Cria uma imagem do seu site dentro de um celular ou monitor, para postar nas redes, colocar no portfólio ou apresentar a um cliente."
+  },
+  "gate": {
+    "title": "Libere {tool}",
+    "body": "Assista aos vídeos (cerca de {seconds} segundos) para liberar {tool} para {site}. Trocar de site ou fechar a página pede o vídeo de novo.",
+    "watch": "Assistir vídeo",
+    "countdown": "Desbloqueando em {seconds}s...",
+    "ready": "Pronto.",
+    "finish": "Concluir e liberar",
+    "cancel": "Cancelar",
+    "sponsor": "Esta ferramenta continua grátis graças aos nossos patrocinadores.",
+    "paused": "Pausado enquanto você está fora.",
+    "unmute": "Ativar som",
+    "mute": "Desligar som",
+    "visit": "Visitar anunciante",
+    "ad": "Publicidade",
+    "drawing": "Sorteando os vídeos…",
+    "clip": "Vídeo {n} de {total}"
+  },
+  "blocked": {
+    "notice": "Este site não permite ser exibido em frame.",
+    "seo": "Preview de SEO",
+    "performance": "Performance"
+  },
+  "report": {
+    "heading": "Relatório para quem cuida do site",
+    "about": "Um PDF completo, com SEO e velocidade (celular e computador), para mandar ao responsável. Como reúne as duas ferramentas, pede o vídeo das duas.",
+    "working": "Gerando…",
+    "failed": "Não foi possível gerar o relatório agora.",
+    "title": "Relatório do site",
+    "intro": "Este relatório mostra o que pode ser melhorado no site. Os itens marcados como AJUSTAR ou FALTA pedem atenção.",
+    "level": {
+      "ok": "OK",
+      "warn": "AJUSTAR",
+      "bad": "FALTA"
+    },
+    "noSpeed": "A medição de velocidade não pôde ser feita agora. Tente novamente mais tarde.",
+    "technical": "Nome técnico",
+    "footer": "FrameStage | Dados de velocidade: Google PageSpeed Insights. Os resultados variam a cada medição.",
+    "itemsRight": "itens certos",
+    "summary": "Resumo",
+    "summaryText": "Notas de 0 a 100. Verde é bom, amarelo pede ajuste e vermelho é urgente.",
+    "plan": "Plano de ação",
+    "planText": "Em ordem de prioridade. Marque cada item depois de resolver.",
+    "nothing": "Nenhum ajuste importante encontrado."
+  },
+  "audit": {
+    "unused-javascript": {
+      "title": "Código que não é usado",
+      "text": "O site baixa programação que não usa. Removê-la deixa o carregamento mais rápido."
+    },
+    "unused-css-rules": {
+      "title": "Estilos que não são usados",
+      "text": "Há regras de aparência sobrando, que pesam o carregamento."
+    },
+    "render-blocking-insight": {
+      "title": "Arquivos que atrasam a tela",
+      "text": "Alguns arquivos precisam terminar de carregar antes de a página aparecer."
+    },
+    "render-blocking-resources": {
+      "title": "Arquivos que atrasam a tela",
+      "text": "Alguns arquivos precisam terminar de carregar antes de a página aparecer."
+    },
+    "network-dependency-tree-insight": {
+      "title": "Arquivos carregados em fila",
+      "text": "Um arquivo só começa depois do outro. Encurtar a fila acelera o site."
+    },
+    "legacy-javascript-insight": {
+      "title": "Código para navegadores antigos",
+      "text": "O site envia adaptações que navegadores atuais não precisam."
+    },
+    "cls-culprits-insight": {
+      "title": "A tela “pula” ao carregar",
+      "text": "Elementos mudam de lugar enquanto a página abre. Reserve o espaço deles antes."
+    },
+    "layout-shifts": {
+      "title": "A tela “pula” ao carregar",
+      "text": "Elementos mudam de lugar enquanto a página abre. Reserve o espaço deles antes."
+    },
+    "image-delivery-insight": {
+      "title": "Imagens pesadas",
+      "text": "Fotos menores e em formato moderno carregam mais rápido."
+    },
+    "document-latency-insight": {
+      "title": "Resposta inicial demorada",
+      "text": "O servidor demora para entregar a página ou a envia sem compactar."
+    },
+    "lcp-discovery-insight": {
+      "title": "Imagem principal descoberta tarde",
+      "text": "O navegador demora para saber que precisa baixar a imagem principal."
+    },
+    "lcp-breakdown-insight": {
+      "title": "Demora do conteúdo principal",
+      "text": "Mostra onde o tempo é gasto até o conteúdo principal aparecer."
+    },
+    "cache-insight": {
+      "title": "Arquivos baixados de novo a cada visita",
+      "text": "Guardar arquivos no navegador deixa a próxima visita mais rápida."
+    },
+    "font-display-insight": {
+      "title": "Texto demora por causa da fonte",
+      "text": "Mostre o texto com uma fonte comum enquanto a fonte do site carrega."
+    },
+    "forced-reflow-insight": {
+      "title": "Página recalculada várias vezes",
+      "text": "A programação obriga o navegador a refazer o desenho da página."
+    },
+    "third-parties-insight": {
+      "title": "Serviços de terceiros pesando",
+      "text": "Anúncios, mapas e outros serviços externos atrasam o site."
+    },
+    "dom-size-insight": {
+      "title": "Página com elementos demais",
+      "text": "Muitos elementos deixam a página lenta para responder."
+    },
+    "duplicated-javascript-insight": {
+      "title": "Código repetido",
+      "text": "O mesmo código é baixado mais de uma vez."
+    }
+  }
+}

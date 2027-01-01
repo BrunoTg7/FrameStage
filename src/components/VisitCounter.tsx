@@ -11,7 +11,7 @@ export default function VisitCounter({ lang }: { lang: string }) {
   }, []);
   if (total === null) return null;
   return (
-    <p data-testid="visits" className="mt-3 font-mono text-xs">
+    <p data-testid="visits" className="font-mono">
       {total.toLocaleString(lang === "en" ? "en-US" : "pt-BR")} {lang === "en" ? "visits" : "visitas"}
     </p>
   );

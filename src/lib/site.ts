@@ -26,3 +26,9 @@ export const CARBON_SERVE = /^[\w-]{4,20}$/.test(env(process.env.NEXT_PUBLIC_CAR
 export const CARBON_PLACEMENT = /^[\w.-]{1,60}$/.test(env(process.env.NEXT_PUBLIC_CARBON_PLACEMENT)) ? env(process.env.NEXT_PUBLIC_CARBON_PLACEMENT) : "";
 /** EthicalAds publisher ID. Policy: the only ad on the page, above the fold. */
 export const ETHICALADS_PUBLISHER = /^[\w-]{1,60}$/.test(env(process.env.NEXT_PUBLIC_ETHICALADS_PUBLISHER)) ? env(process.env.NEXT_PUBLIC_ETHICALADS_PUBLISHER) : "";
+
+/**
+ * Only one ad network runs. Carbon is exclusive and EthicalAds allows one ad per page,
+ * so with either of them active, image/video ads and the sponsor banner are hidden.
+ */
+export const AD_NETWORK: "carbon" | "ethical" | "" = CARBON_SERVE && CARBON_PLACEMENT ? "carbon" : ETHICALADS_PUBLISHER ? "ethical" : "";

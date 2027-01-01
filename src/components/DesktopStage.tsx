@@ -23,9 +23,9 @@ export default function DesktopStage(props: StageProps) {
       }
     >
       <div className={`grid grid-cols-1 gap-20 ${side ? "xl:grid-cols-[2fr_1fr] xl:items-end xl:gap-8" : ""}`}>
-        <DeviceFrame {...props} device={DEVICES.fullhd} />
-        <div id="vertical" className="min-w-0 scroll-mt-28 sm:scroll-mt-20">
-          <DeviceFrame {...props} device={DEVICES.vertical} />
+        <DeviceFrame {...props} device={DEVICES.fullhd} tilt={-13} />
+        <div id="vertical" className="min-w-0 scroll-mt-40 sm:scroll-mt-28">
+          <DeviceFrame {...props} device={DEVICES.vertical} tilt={20} />
         </div>
       </div>
     </Stage>

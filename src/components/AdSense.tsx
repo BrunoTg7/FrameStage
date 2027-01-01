@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { ADSENSE_CLIENT, ADSENSE_SLOT } from "@/lib/site";
+import { AD_NETWORK, ADSENSE_CLIENT, ADSENSE_SLOT } from "@/lib/site";
 
 const KEY = "framestage:ads-consent";
 
@@ -15,7 +15,7 @@ export default function AdSense({ lang }: { lang: "en" | "pt" }) {
   }, []);
 
   useEffect(() => {
-    if (consent !== "yes" || !ADSENSE_CLIENT || pushed.current) return;
+    if (AD_NETWORK || consent !== "yes" || !ADSENSE_CLIENT || pushed.current) return;
     pushed.current = true;
     if (!document.getElementById("adsense-js")) {
       const s = document.createElement("script");
@@ -31,7 +31,7 @@ export default function AdSense({ lang }: { lang: "en" | "pt" }) {
     }
   }, [consent]);
 
-  if (!ADSENSE_CLIENT || consent === null) return null;
+  if (AD_NETWORK || !ADSENSE_CLIENT || consent === null) return null;
 
   const choose = (value: "yes" | "no") => {
     try { localStorage.setItem(KEY, value); } catch { /* private mode */ }
