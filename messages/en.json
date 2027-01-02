@@ -112,7 +112,7 @@
     "verdictGood": "Good result: the site loads well in this test.",
     "verdictMid": "Room to improve: some visitors may find the site slow.",
     "verdictBad": "Attention: the site is slow in this test and may lose visitors.",
-    "scale": "Scores from 0 to 100: green (90+) is good, yellow (50–89) needs work, red (below 50) is urgent.",
+    "scale": "Scores from 0 to 100: green (90+) is good, yellow (50 to 89) needs work, red (below 50) is urgent.",
     "help": {
       "performance": "How fast it loads and responds.",
       "accessibility": "Whether people with vision or movement difficulties can use it.",
@@ -166,7 +166,8 @@
     "visit": "Visit sponsor",
     "ad": "Advertisement",
     "drawing": "Picking the videos…",
-    "clip": "Video {n} of {total}"
+    "clip": "Video {n} of {total}",
+    "bodyDownload": "Watch a {seconds}-second video to unlock downloads for: {tool}. They stay unlocked while this page is open."
   },
   "blocked": {
     "notice": "This site does not allow being shown in a frame.",

@@ -142,9 +142,9 @@ export default function ExportMockupButton({ url, unlocked, gate, onNeedUrl, pre
     <>
       <button
         onClick={() => (url ? gate(() => { setMessage(""); setFallback(false); setOpen(true); }) : onNeedUrl())}
-        className="flex shrink-0 items-center gap-1 rounded-full border border-cyan-400/40 px-2 py-1.5 sm:gap-1.5 sm:px-3 text-xs font-semibold text-cyan-300 hover:bg-cyan-400/10"
+        className="flex shrink-0 items-center gap-1 rounded-full border border-cyan-400/40 gap-1.5 whitespace-nowrap px-3 py-1.5 text-xs font-semibold text-cyan-300 hover:bg-cyan-400/10"
       >
-        <Download size={14} /> <span className="sr-only sm:not-sr-only">{tabs("export")}</span>
+        <Download size={14} /> {tabs("export")}
         {unlocked ? <CheckCircle2 size={13} className="text-emerald-400" aria-label={tabs("unlocked")} /> : <Lock size={13} className="text-zinc-500" aria-label={tabs("locked")} />}
       </button>
 

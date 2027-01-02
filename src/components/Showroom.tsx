@@ -1,10 +1,12 @@
 "use client";
 import { CheckCircle2, Lock } from "lucide-react";
 import { NextIntlClientProvider, useTranslations } from "next-intl";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import en from "../../messages/en.json";
 import pt from "../../messages/pt.json";
 import { useToolUnlock } from "@/hooks/useToolUnlock";
+import { restore, snapshot } from "@/lib/audits";
+import { saveHandoff, takeHandoff, type Handoff } from "@/lib/handoff";
 import ExportMockupButton from "./ExportMockupButton";
 import PerformanceAuditPanel from "./PerformanceAuditPanel";
 import ReportButtons from "./ReportButtons";
@@ -21,6 +23,7 @@ import CarbonAd from "./CarbonAd";
 import EthicalAds from "./EthicalAds";
 import Nudge from "./Nudge";
 import OwnAd from "./OwnAd";
+import ToolsBar, { pill } from "./ToolsBar";
 import SeoSection from "./SeoSection";
 import TabletStage from "./TabletStage";
 import Topbar from "./Topbar";
@@ -54,7 +57,9 @@ function Studio({ lang }: { lang: Lang }) {
   const t = dictionaries[lang];
   const [input, setInput] = useState("");
   const [url, setUrl] = useState<string | null>(null);
-  const { site, isUnlocked, unlock } = useToolUnlock(url);
+  const { site, unlocked, isUnlocked, unlock, carry } = useToolUnlock(url);
+  const handoff = useRef<Handoff | null | undefined>(undefined);
+  const wanted = useRef<Tool | null>(null); // tool asked for by the "all tools" page
   const [error, setError] = useState("");
   const [flat, setFlat] = useState(false);
   const [recent, setRecent] = useState<string[]>([]);
@@ -88,6 +93,11 @@ function Studio({ lang }: { lang: Lang }) {
     const page = new URL(window.location.href);
     page.searchParams.set("url", next);
     window.history.replaceState(null, "", page);
+    const ask = wanted.current;
+    if (ask && ask !== "export") {
+      wanted.current = null;
+      setPending({ tool: ask, action: () => setTab(ask) });
+    }
     const list = [next, ...readHistory().filter((u) => u !== next)].slice(0, 5);
     setRecent(list);
     try { localStorage.setItem(HISTORY, JSON.stringify(list)); } catch { /* private mode */ }
@@ -95,8 +105,29 @@ function Studio({ lang }: { lang: Lang }) {
 
   useEffect(() => {
     setRecent(readHistory());
-    const shared = new URLSearchParams(window.location.search).get("url");
+    // Kept in a ref: development mode runs this effect twice.
+    if (handoff.current === undefined) handoff.current = takeHandoff();
+    const saved = handoff.current;
+    const params = new URLSearchParams(window.location.search);
+    const shared = params.get("url");
+    const tool = params.get("tool");
+    if (!saved && (tool === "seo" || tool === "pagespeed" || tool === "export")) {
+      wanted.current = tool;
+      if (!shared) {
+        if (tool === "export") setError(common("needUrl"));
+        else setTab(tool);
+      }
+    }
     if (shared) test(shared);
+    if (saved) {
+      setFlat(saved.flat);
+      if (!saved.url) setInput(saved.input);
+      if (saved.url && saved.url === shared) {
+        restore(saved.url, lang, saved.results);
+        carry(saved.url, saved.tools);
+        setTab(saved.tab);
+      }
+    }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -138,13 +169,14 @@ function Studio({ lang }: { lang: Lang }) {
       document.body.classList.remove("fs-capturing");
     };
   };
+  const switchLanguage = () => saveHandoff({ url: url ?? "", input, tab, tools: unlocked, flat, results: url ? snapshot(url, lang) : {} });
   const names = { showroom: tools("showroom"), seo: tools("seo"), pagespeed: tools("performance") };
   const tabItems: [Tab, string][] = [["showroom", tools("showroom")], ["seo", tools("seo")], ["pagespeed", tools("performance")]];
   const props = { url, flat, t, checking, blocked, onAudit: openTab };
 
   return (
     <>
-      <Topbar t={t} lang={lang} value={input} onChange={setInput} onSubmit={() => test(input)} onPaste={paste} flat={flat} onToggleFlat={() => setFlat((v) => !v)} testedUrl={url} onTest={test} />
+      <Topbar t={t} lang={lang} value={input} onChange={setInput} onSubmit={() => test(input)} onPaste={paste} flat={flat} onToggleFlat={() => setFlat((v) => !v)} testedUrl={url} onTest={test} onSwitchLanguage={switchLanguage} />
 
       <nav aria-label="Stages" hidden={tab !== "showroom"} data-chrome className="[&[hidden]]:hidden fixed inset-x-0 bottom-0 z-40 flex justify-between gap-1 border-t border-white/10 bg-[#070709]/90 p-1.5 min-[1440px]:flex min-[1440px]:gap-2 min-[1440px]:inset-x-auto min-[1440px]:bottom-auto min-[1440px]:left-4 min-[1440px]:top-1/2 min-[1440px]:-translate-y-1/2 min-[1440px]:flex-col min-[1440px]:border-0 min-[1440px]:bg-transparent min-[1440px]:p-0">
         {(Object.keys(t.anchors) as (keyof typeof t.anchors)[]).map((id) => (
@@ -153,17 +185,17 @@ function Studio({ lang }: { lang: Lang }) {
       </nav>
 
       <div data-chrome className="sticky top-[108px] z-30 mt-[108px] border-b border-white/10 bg-[#070709]/90 backdrop-blur sm:top-16 sm:mt-16">
-        <div className="mx-auto flex max-w-[1280px] items-center justify-between gap-1 px-2 py-2 sm:px-3">
-          <div role="tablist" aria-label={tools("label")} className="flex min-w-0 flex-1 justify-between gap-0.5 sm:flex-none sm:justify-start sm:gap-1">
+        <ToolsBar lang={lang}>
+          <div role="tablist" aria-label={tools("label")} className="flex shrink-0 gap-1">
             {tabItems.map(([id, label]) => (
-              <button key={id} role="tab" id={`tab-${id}`} aria-selected={tab === id} onClick={() => openTab(id)} className="flex items-center gap-1 whitespace-nowrap rounded-full px-2 py-1.5 text-[11px] font-semibold sm:gap-1.5 sm:px-3 sm:text-xs text-zinc-400 hover:text-white aria-selected:bg-white/10 aria-selected:text-white">
+              <button key={id} role="tab" id={`tab-${id}`} aria-selected={tab === id} onClick={() => openTab(id)} className={pill}>
                 {label}
                 {id !== "showroom" && (isUnlocked(id) ? <CheckCircle2 size={12} className="shrink-0 text-emerald-400" aria-label={tools("unlocked")} /> : <Lock size={12} className="shrink-0 text-zinc-500" aria-label={tools("locked")} />)}
               </button>
             ))}
           </div>
           <ExportMockupButton url={url} unlocked={isUnlocked("export")} gate={(action) => gate("export", action)} onNeedUrl={needUrl} prepareScreenCapture={prepareScreenCapture} />
-        </div>
+        </ToolsBar>
       </div>
 
       {tab !== "showroom" && (
@@ -232,6 +264,10 @@ function Studio({ lang }: { lang: Lang }) {
         <TabletStage {...props} />
         <OwnAd place="showroom" index={1} lang={lang} />
         <MobileStage {...props} />
+        <a href={lang === "pt" ? "/pt/ferramentas" : "/tools"} className="mx-auto my-8 block max-w-xl rounded-xl border border-cyan-400/30 bg-[#0E0E13] p-5 text-center hover:border-cyan-400">
+          <span className="block font-bold">{lang === "pt" ? "Todas as ferramentas grátis" : "All free tools"}</span>
+          <span className="mt-1 block text-sm text-zinc-400">{lang === "pt" ? "QR Code, Pix, imagens, segurança, links quebrados e mais." : "QR codes, images, security, broken links and more."}</span>
+        </a>
         <SeoSection t={t} lang={lang} />
       </main>
     </>

@@ -14,9 +14,10 @@ interface Props {
   onToggleFlat: () => void;
   testedUrl: string | null;
   onTest: (url: string) => void;
+  onSwitchLanguage: () => void;
 }
 
-export default function Topbar({ t, lang, value, onChange, onSubmit, onPaste, flat, onToggleFlat, testedUrl, onTest }: Props) {
+export default function Topbar({ t, lang, value, onChange, onSubmit, onPaste, flat, onToggleFlat, testedUrl, onTest, onSwitchLanguage }: Props) {
   const query = testedUrl ? `?url=${encodeURIComponent(testedUrl)}` : "";
   return (
     <header className="fixed inset-x-0 top-0 z-50 h-[108px] sm:h-16 border-b border-white/10 bg-[#070709]/85 backdrop-blur">
@@ -47,7 +48,7 @@ export default function Topbar({ t, lang, value, onChange, onSubmit, onPaste, fl
         <nav aria-label="Language" className="flex shrink-0 text-xs font-semibold">
           {(["en", "pt"] as const).map((l) => (
             // Full navigation: each language has its own <html lang>
-            <a key={l} href={(l === "en" ? "/" : "/pt") + query} aria-current={l === lang ? "page" : undefined} className="rounded px-1.5 py-1 uppercase text-zinc-500 aria-[current=page]:bg-white/10 aria-[current=page]:text-white">{l}</a>
+            <a key={l} href={(l === "en" ? "/" : "/pt") + query} aria-current={l === lang ? "page" : undefined} onClick={(e) => { if (l !== lang && !e.ctrlKey && !e.metaKey && !e.shiftKey) onSwitchLanguage(); }} className="rounded px-1.5 py-1 uppercase text-zinc-500 aria-[current=page]:bg-white/10 aria-[current=page]:text-white">{l}</a>
           ))}
         </nav>
       </div>

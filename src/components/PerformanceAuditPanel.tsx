@@ -1,7 +1,7 @@
 "use client";
 import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
-import { errorCode, getPageSpeed, savings } from "@/lib/audits";
+import { errorCode, getPageSpeed, decimal, savings } from "@/lib/audits";
 import type { ApiError, PageSpeedData, Rating, Strategy } from "@/types/audit";
 
 const BADGE: Record<Rating, string> = {
@@ -14,10 +14,10 @@ function Gauge({ score, label, help }: { score: number | null; label: string; he
   const color = score === null ? "#52525b" : score >= 90 ? "#34d399" : score >= 50 ? "#fbbf24" : "#fb7185";
   return (
     <figure className="flex flex-col items-center gap-2 rounded-xl border border-white/10 bg-[#0E0E13] p-4">
-      <svg viewBox="0 0 36 36" className="size-24" role="img" aria-label={`${label}: ${score ?? "–"}`}>
+      <svg viewBox="0 0 36 36" className="size-24" role="img" aria-label={`${label}: ${score ?? "-"}`}>
         <circle cx="18" cy="18" r="15.9155" fill="none" stroke="rgba(255,255,255,0.08)" strokeWidth="2.6" />
         <circle cx="18" cy="18" r="15.9155" fill="none" stroke={color} strokeWidth="2.6" strokeLinecap="round" strokeDasharray={`${score ?? 0} 100`} transform="rotate(-90 18 18)" />
-        <text x="18" y="21.5" textAnchor="middle" fill={color} className="font-mono text-[10px] font-bold">{score ?? "–"}</text>
+        <text x="18" y="21.5" textAnchor="middle" fill={color} className="font-mono text-[10px] font-bold">{score ?? "-"}</text>
       </svg>
       <figcaption className="text-center text-xs text-zinc-400"><strong className="block text-sm text-zinc-100">{label}</strong>{help}</figcaption>
     </figure>
@@ -98,7 +98,7 @@ export default function PerformanceAuditPanel({ url }: { url: string }) {
             {data.vitals.map((v) => (
               <div key={v.id} className="rounded-xl border border-white/10 bg-[#0E0E13] p-3">
                 <p className="text-xs text-zinc-500">{v.id} · {t(v.source)}</p>
-                <p className="mt-1 font-mono text-xl font-bold">{v.display}</p>
+                <p className="mt-1 font-mono text-xl font-bold">{decimal(v.display, locale)}</p>
                 <span className={`mt-2 inline-block rounded-full px-2 py-0.5 text-[11px] font-semibold ${BADGE[v.rating]}`}>{t(v.rating)}</span>
                 <p className="mt-2 text-xs leading-relaxed text-zinc-400">{t(`vital.${v.id}`)}</p>
               </div>

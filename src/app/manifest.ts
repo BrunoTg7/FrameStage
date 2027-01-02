@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "FrameStage — 3D Responsive Showroom",
+    name: "FrameStage: 3D Responsive Showroom",
     short_name: "FrameStage",
     start_url: "/",
     display: "standalone",

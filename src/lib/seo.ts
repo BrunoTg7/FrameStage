@@ -34,7 +34,7 @@ export function pageMetadata(lang: Lang): Metadata {
 /** Metadata for inner pages: own canonical, language pair and social card. */
 export function docMetadata(lang: Lang, title: string, description: string, en: string, pt: string): Metadata {
   const path = lang === "en" ? en : pt;
-  const full = `${title} — FrameStage`;
+  const full = `${title} | FrameStage`;
   return {
     title: full,
     description,

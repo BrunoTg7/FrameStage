@@ -3,8 +3,8 @@ import VisitCounter from "./VisitCounter";
 export default function Footer({ lang }: { lang: string }) {
   const en = lang === "en";
   const links = en
-    ? [["/advertise", "Advertise"], ["/guide", "Guide"], ["/privacy", "Privacy"], ["/terms", "Terms"]]
-    : [["/pt/anuncie", "Anuncie"], ["/pt/guia", "Guia"], ["/pt/privacidade", "Privacidade"], ["/pt/termos", "Termos"]];
+    ? [["/tools", "Free tools"], ["/advertise", "Advertise"], ["/guide", "Guide"], ["/privacy", "Privacy"], ["/terms", "Terms"]]
+    : [["/pt/ferramentas", "Ferramentas"], ["/pt/anuncie", "Anuncie"], ["/pt/guia", "Guia"], ["/pt/privacidade", "Privacidade"], ["/pt/termos", "Termos"]];
   return (
     <footer className="site-footer mt-8 border-t border-white/10 bg-gradient-to-b from-transparent to-white/[0.03]">
       <div className="mx-auto flex max-w-[1100px] flex-col items-center gap-4 px-4 py-5 sm:flex-row sm:justify-between">

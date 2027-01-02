@@ -82,7 +82,7 @@ function AdTag({ paused, onFail }: { paused: boolean; onFail: () => void }) {
   );
 }
 
-export default function RewardedVideoGate({ tool, site, onUnlock, onClose }: { tool: string; site: string; onUnlock: () => void; onClose: () => void }) {
+export default function RewardedVideoGate({ tool, site = "", download = false, onUnlock, onClose }: { tool: string; site?: string; download?: boolean; onUnlock: () => void; onClose: () => void }) {
   const t = useTranslations("gate");
   const common = useTranslations("common");
   const [started, setStarted] = useState(false);
@@ -143,7 +143,7 @@ export default function RewardedVideoGate({ tool, site, onUnlock, onClose }: { t
 
   return (
     <Modal title={t("title", { tool })} closeLabel={common("close")} onClose={onClose}>
-      <p className="mt-2 text-sm leading-relaxed text-zinc-400">{t("body", { tool, site, seconds: clips ? Math.round(total) : REWARD_SECONDS })}</p>
+      <p className="mt-2 text-sm leading-relaxed text-zinc-400">{t(download ? "bodyDownload" : "body", { tool, site, seconds: clips ? Math.round(total) : REWARD_SECONDS })}</p>
 
       <div className="mt-4">
         {!started ? (

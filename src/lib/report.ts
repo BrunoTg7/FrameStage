@@ -3,7 +3,7 @@ import { createTranslator } from "next-intl";
 import en from "../../messages/en.json";
 import pt from "../../messages/pt.json";
 import type { PageSpeedData, Strategy } from "@/types/audit";
-import { getPageSpeed, getSeo, savings } from "./audits";
+import { decimal, getPageSpeed, getSeo, savings } from "./audits";
 import { seoChecks, type Level } from "./seoChecks";
 
 type RGB = [number, number, number];
@@ -273,7 +273,7 @@ export async function downloadReport(url: string, lang: "pt" | "en") {
       [mobile, desktop].forEach((data, i) => {
         const v = data?.vitals.find((x) => x.id === id);
         const cx = 128 + i * 42;
-        text(doc, v?.display ?? "-", cx, y + 6.5, { size: 12, bold: true, color: v ? LEVEL[ratingLevel[v.rating]] : MUTED, align: "center" });
+        text(doc, v ? decimal(v.display, lang) : "-", cx, y + 6.5, { size: 12, bold: true, color: v ? LEVEL[ratingLevel[v.rating]] : MUTED, align: "center" });
         if (v) text(doc, t(`perf.${v.rating}`), cx, y + 11.5, { size: 7.5, color: LEVEL[ratingLevel[v.rating]], align: "center" });
       });
       y += 17;

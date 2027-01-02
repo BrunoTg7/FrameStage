@@ -16,9 +16,12 @@ export async function publicUrl(raw: string | null): Promise<URL> {
   return url;
 }
 
-interface Page { url: URL; status: number; headers: IncomingHttpHeaders; body: string }
+export interface Page { url: URL; status: number; headers: IncomingHttpHeaders; body: string }
 
-async function once(url: URL, signal: AbortSignal): Promise<Page> {
+interface Options { statusOnly?: boolean; accept?: string }
+
+/** One request, without following redirects. */
+export async function once(url: URL, signal: AbortSignal, { statusOnly, accept = "text/html,application/xhtml+xml" }: Options = {}): Promise<Page> {
   // Connect to the exact IP that was validated, so DNS cannot change in between.
   const address = await resolvePublic(url.hostname, Number(url.port || (url.protocol === "https:" ? 443 : 80)));
   const family = isIP(address);
@@ -28,7 +31,7 @@ async function once(url: URL, signal: AbortSignal): Promise<Page> {
       {
         agent: false,
         signal,
-        headers: { "user-agent": BROWSER_UA, accept: "text/html,application/xhtml+xml", "accept-encoding": "gzip, br, deflate", "accept-language": "pt-BR,pt;q=0.9,en;q=0.8" },
+        headers: { "user-agent": BROWSER_UA, accept, "accept-encoding": "gzip, br, deflate", "accept-language": "pt-BR,pt;q=0.9,en;q=0.8" },
         lookup: (_host, options, done) => {
           if (options.all) (done as unknown as (e: null, a: object[]) => void)(null, [{ address, family }]);
           else done(null, address, family);
@@ -37,7 +40,7 @@ async function once(url: URL, signal: AbortSignal): Promise<Page> {
       (res) => {
         const status = res.statusCode ?? 0;
         const done = (body: string) => { resolve({ url, status, headers: res.headers, body }); res.destroy(); };
-        if (status >= 300 && status < 400) return done("");
+        if (statusOnly || (status >= 300 && status < 400)) return done("");
         const encoding = res.headers["content-encoding"];
         const stream: Readable = encoding === "gzip" ? res.pipe(createGunzip()) : encoding === "br" ? res.pipe(createBrotliDecompress()) : encoding === "deflate" ? res.pipe(createInflate()) : res;
         const chunks: Buffer[] = [];
@@ -63,11 +66,11 @@ async function once(url: URL, signal: AbortSignal): Promise<Page> {
 }
 
 /** GET with redirects validated one by one and a single time budget. */
-export async function fetchPage(start: URL, timeout = 8000): Promise<Page> {
+export async function fetchPage(start: URL, timeout = 8000, options: Options = {}): Promise<Page> {
   const signal = AbortSignal.timeout(timeout);
   let url = start;
   for (let hop = 0; hop < 6; hop++) {
-    const page = await once(url, signal);
+    const page = await once(url, signal, options);
     const location = page.headers.location;
     if (page.status < 300 || page.status >= 400 || !location) return page;
     url = new URL(location, url);

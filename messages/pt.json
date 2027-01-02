@@ -166,7 +166,8 @@
     "visit": "Visitar anunciante",
     "ad": "Publicidade",
     "drawing": "Sorteando os vídeos…",
-    "clip": "Vídeo {n} de {total}"
+    "clip": "Vídeo {n} de {total}",
+    "bodyDownload": "Assista a um vídeo de {seconds} segundos para liberar o download em: {tool}. O download fica liberado enquanto esta página estiver aberta."
   },
   "blocked": {
     "notice": "Este site não permite ser exibido em frame.",

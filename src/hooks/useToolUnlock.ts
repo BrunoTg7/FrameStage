@@ -22,5 +22,8 @@ export function useToolUnlock(url: string | null) {
     (tool: Tool) => setState((s) => ({ site, tools: [...(s.site === site ? s.tools : []), tool] })),
     [site],
   );
-  return { site, isUnlocked, unlock };
+  // Only used when the visitor switches language (see lib/handoff).
+  const carry = useCallback((next: string, tools: Tool[]) => setState({ site: siteOf(next), tools }), []);
+  const unlocked = state.site === site ? state.tools : [];
+  return { site, unlocked, isUnlocked, unlock, carry };
 }

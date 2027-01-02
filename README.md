@@ -119,3 +119,11 @@ Para definir o link, crie um `.txt` com o mesmo nome. Para datas, peso ou pausa,
 ## Formulário "Anuncie"
 
 Com `NEXT_PUBLIC_WHATSAPP` (só números, com 55 e DDD), o botão abre o seu WhatsApp com a mensagem pronta. Sem ele, usa `NEXT_PUBLIC_CONTACT_EMAIL`.
+
+## Ferramentas grátis (`/pt/ferramentas` e `/tools`)
+
+14 ferramentas, sem cadastro. Nas que têm download, baixar pede um vídeo antes. O AdSense fica na página, nunca dentro do modal do vídeo. Textos e endereços em `src/lib/tools/catalog.ts`.
+
+- No navegador: WhatsApp, Wi-Fi e Pix (QR), compressor, conversor, ícones, paleta, meta tags, link na bio, política de privacidade.
+- No servidor (`/api/tools`): segurança, links quebrados, sitemap/robots e validade do domínio, com proteção contra endereços internos e limite por visitante (vale de verdade só com Redis).
+- AdSense só aparece com `NEXT_PUBLIC_ADSENSE_CLIENT` e `NEXT_PUBLIC_ADSENSE_SLOT`, depois do consentimento. Não coloque AdSense no showroom nem no modal de vídeo.
